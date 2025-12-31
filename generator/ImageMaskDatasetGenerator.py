@@ -13,7 +13,7 @@
 # limitations under the License.
 #
 # ImageMaskDatasetGenerator.py
-# 2025/12/24 
+# 2025/12/31 Modified colorize_mask function. 
 
 import os
 import glob
@@ -96,23 +96,12 @@ class ImageMaskDatasetGenerator:
       self.generate_mask_file(mask_file , self.index, output_masks_dir )      
       self.generate_image_file(image_file, self.index, output_images_dir ) 
 
-  def colorize_mask(self, mask):
-    h, w = mask.shape[:2]
-    rgb_colors = [ [150,150,150], [0,0,255], [255,255,0], [0,255,255]]
-    #BGR color
-    colorized = np.zeros((h, w, 3), dtype=np.uint8)
-    index = 1
-    for rgb_color in rgb_colors:
-      [r, g, b] = rgb_color
-      colorized[np.equal(mask, index)] = (b, g, r)
-      index += 1
-    return colorized
 
   def colorize_mask(self, mask):
     h, w = mask.shape[:2]
-    #BGR color
     colorized = np.zeros((h, w, 3), dtype=np.uint8)
     mask = cv2.cvtColor(mask, cv2.COLOR_BGR2GRAY)
+    # BGR color = light brown (0,128,200)
     colorized[np.equal(mask, 255)] = (0, 128, 200)
     return colorized
   
